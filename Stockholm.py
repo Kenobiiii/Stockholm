@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+from pathlib import Path
 from cryptography.fernet import Fernet
 
 silence = False
@@ -14,6 +15,12 @@ def print_success(success_msg: str):
 
 def print_alert(alert_msg: str):
     print(f"⚠️  {alert_msg}", file=sys.stderr)
+
+def encripter():
+    home_path = Path.home() / "infection"
+    for file in home_path.interdir():
+        if file.is_file(): 
+    print(f" path {home_path}")
 
 
 def main():
@@ -33,8 +40,12 @@ def main():
         except EOFError:
             print(file=sys.stderr)
             print_error("Operation cancelled with CTRL-D")
-        if  not answer or answer.lower().strip() == "n":
+        if not answer.lower().strip() == "y":
             print_error("Use a VM!!!")
+    if not args.r:
+        print("asd")
+    else:
+        encripter()
 
 if __name__ == "__main__":
     try:
