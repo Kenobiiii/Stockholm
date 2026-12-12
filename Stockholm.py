@@ -18,12 +18,14 @@ def print_alert(alert_msg: str):
 
 def encripter():
     home_path = Path.home() / "infection"
-    for file in home_path.interdir():
-        if file.is_file(): 
-    print(f" path {home_path}")
+    for file in home_path.iterdir():
+        if file.is_file():
+            if not silence:
+                print(f" path {file}")
 
 
 def main():
+    global silence
     parser = argparse.ArgumentParser(description="Basic ransomware EDUCATIONAL project")
     parser.add_argument('-o', '-override', action='store_true', help="Override the safety check of enviroment")
     parser.add_argument('-v', '-version', action='version', version='%(prog)s 0.1')
